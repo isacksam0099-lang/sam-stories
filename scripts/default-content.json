@@ -1,0 +1,153 @@
+{
+  "stories": [
+    {
+      "id": "story-1",
+      "title": "Kivuli cha Bandari ya Dar",
+      "author": "Samson Isack",
+      "category": "Mystery",
+      "cover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
+      "synopsis": "Mpelelezi kijana Juma anapokea bahasha isiyo na jina usiku wa mvua kubwa. Ndani yake kuna ramani ya siri inayohusisha meli iliyopotea miaka ishirini iliyopita.",
+      "likes": 142,
+      "pdfUnlockCoins": 30,
+      "pdfFileName": "Kivuli_cha_Bandari_ya_Dar.pdf",
+      "pdfFileData": "",
+      "status": "Ongoing",
+      "bundleCoins": 50,
+      "createdAt": "2026-12-01"
+    },
+    {
+      "id": "story-2",
+      "title": "Moyo Wa Chuma",
+      "author": "Samson Isack",
+      "category": "Action",
+      "cover": "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80",
+      "synopsis": "Baada ya kusalitiwa na kikosi chake mwenyewe, Tariq analazimika kurejea mjini akiwa na lengo moja tu: kulinda familia yake na kufichua ukweli.",
+      "likes": 215,
+      "pdfUnlockCoins": 25,
+      "pdfFileName": "Moyo_Wa_Chuma.pdf",
+      "pdfFileData": "",
+      "status": "Ongoing",
+      "bundleCoins": 45,
+      "createdAt": "2026-12-05"
+    },
+    {
+      "id": "story-3",
+      "title": "Barua Kutoka Kisiwani",
+      "author": "Samson Isack",
+      "category": "Romance",
+      "cover": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
+      "synopsis": "Nadia anasafiri kwenda Zanzibar kwa mapumziko mafupi, lakini anakutana na mwandishi wa vitabu ambaye maisha yake yamefungwa na siri ya zamani.",
+      "likes": 189,
+      "pdfUnlockCoins": 25,
+      "pdfFileName": "Barua_Kutoka_Kisiwani.pdf",
+      "pdfFileData": "",
+      "status": "Completed",
+      "bundleCoins": 40,
+      "createdAt": "2026-12-10"
+    },
+    {
+      "id": "story-4",
+      "title": "Sauti ya Mji wa Chini",
+      "author": "Samson Isack",
+      "category": "Sci-Fi",
+      "cover": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80",
+      "synopsis": "Mwaka 2045, mitambo ya mawasiliano inaanza kupokea ishara kutoka chini ya ardhi ya jiji la Dar es Salaam.",
+      "likes": 120,
+      "pdfUnlockCoins": 20,
+      "pdfFileName": "Sauti_ya_Mji_wa_Chini.pdf",
+      "pdfFileData": "",
+      "status": "Ongoing",
+      "bundleCoins": 35,
+      "createdAt": "2026-11-20"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "chap-101",
+      "storyId": "story-1",
+      "number": 1,
+      "title": "Sura ya 1: Bahasha ya Saa Sita Usiku",
+      "price": 0,
+      "content": "Mvua ilikuwa ikinyesha kwa kishindo juu ya mabati ya ofisi ndogo ya Juma pale Kariakoo. Saa ya ukutani ilionyesha saa sita na dakika tano usiku. Hakutarajia mgeni yeyote muda huo.\n\nGhafla, mlango uligongwa taratibu. Mara tatu. Juma alipofungua, hakukuwa na mtu kwenye korido—isipokuwa bahasha ya kahawia iliyolowa kidogo pembeni na muhuri mwekundu usio na maandishi.\n\nAlipoifungua, alikuta picha ya zamani ya meli ya mizigo na ujumbe mfupi ulioandikwa kwa mkono: \"Ukikubali kutafuta ukweli, usimwamini yeyote mwenye pete ya fedha.\""
+    },
+    {
+      "id": "chap-102",
+      "storyId": "story-1",
+      "number": 2,
+      "title": "Sura ya 2: Alama Kwenye Gati Namba 4",
+      "price": 0,
+      "content": "Asubuhi iliyofuata, Juma alifika mapema katika eneo la bandari. Wafanyakazi walikuwa wakipakia mizigo kama kawaida, lakini macho yake yalikuwa yakitafuta kitu kimoja tu: mtu yeyote mwenye pete ya fedha."
+    },
+    {
+      "id": "chap-103",
+      "storyId": "story-1",
+      "number": 3,
+      "title": "Sura ya 3: Siri ya Chumba cha Chini (VIP)",
+      "price": 20,
+      "content": "Usiku ulipoingia tena, Juma aliamua kuingia ndani ya ghala lililotelekezwa karibu na Gati Namba 4. Kwa mwanga hafifu wa tochi ya simu yake, aliona mlango wa chuma uliokuwa umefichwa nyuma ya makasha makubwa."
+    },
+    {
+      "id": "chap-201",
+      "storyId": "story-2",
+      "number": 1,
+      "title": "Sura ya 1: Kurudi Nyumbani",
+      "price": 0,
+      "content": "Baada ya miaka mitano nje ya nchi, Tariq alishuka uwanja wa ndege akiwa na begi moja dogo. Hakuna aliyemkaribisha, lakini kila mtaa wa jiji hili ulikuwa bado kwenye kumbukumbu zake."
+    },
+    {
+      "id": "chap-202",
+      "storyId": "story-2",
+      "number": 2,
+      "title": "Sura ya 2: Wito wa Dharura",
+      "price": 15,
+      "content": "Simu yake ilianza kuita dakika kumi tu baada ya kuingia hotelini. Sauti upande wa pili ilikuwa ikitetemeka: \"Tariq, wamechukua nyaraka zote. Usije nyumbani bila tahadhari.\""
+    },
+    {
+      "id": "chap-301",
+      "storyId": "story-3",
+      "number": 1,
+      "title": "Sura ya 1: Upepo wa Forodhani",
+      "price": 0,
+      "content": "Jioni ya kwanza Stone Town ilikuwa tulivu kuliko alivyotarajia. Nadia aliketi karibu na bahari akisoma kitabu chake."
+    },
+    {
+      "id": "chap-401",
+      "storyId": "story-4",
+      "number": 1,
+      "title": "Sura ya 1: Ishara ya Chini ya Ardhi",
+      "price": 0,
+      "content": "Skrini ya rada ilianza kuwaka rangi ya buluu saa nane usiku. Ishara hiyo haikutokea angani—ilitokea mita mia chini ya ardhi."
+    }
+  ],
+  "comingSoon": [
+    {
+      "id": "cs-1",
+      "title": "Mshale wa Usiku Mrefu",
+      "category": "Action",
+      "eta": "Inakuja Hivi Karibuni",
+      "note": "Riwaya mpya na Samson Isack yenye sura 25 za mfululizo."
+    },
+    {
+      "id": "cs-2",
+      "title": "Siri ya Nyumba ya Pembeni",
+      "category": "Mystery",
+      "eta": "Inakuja Mwezi Huu",
+      "note": "Upelelezi mpya wenye misukosuko isiyotabirika."
+    },
+    {
+      "id": "cs-3",
+      "title": "Ahadi ya Alfajiri",
+      "category": "Drama",
+      "eta": "Inatayarishwa",
+      "note": "Hadithi ya familia, urafiki, na matumaini mapya."
+    }
+  ],
+  "paymentDetails": {
+    "nmb": "",
+    "halopesa": "",
+    "airtel": "",
+    "tigopesa": "",
+    "vodacom": ""
+  },
+  "ads": []
+}

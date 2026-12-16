@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="sw" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soma Sura — SAM STORY</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="reader-body">
+  <header class="reader-bar">
+    <div class="container reader-bar-inner">
+      <a id="backToStoryBtn" href="index.html" class="btn btn-sm btn-outline">&larr; <span data-i18n="btn_chapters">Sura Zote</span></a>
+      <div class="reader-controls">
+        <button id="readerPdfBtn" class="btn btn-sm btn-outline" title="Pakua PDF ya Hadithi">📄 PDF</button>
+        <button id="fontDecBtn" class="btn-icon" title="Punguza Maandishi">A-</button>
+        <button id="fontIncBtn" class="btn-icon" title="Kuza Maandishi">A+</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="progress-track">
+    <div id="readingProgress" class="progress-fill"></div>
+  </div>
+
+  <main class="reader-container no-select" id="readerContainer">
+    <div id="chapterHeader" class="chapter-header">
+      <span id="storyTitleLabel" class="muted"></span>
+      <h1 id="chapterTitle">Inapakia...</h1>
+    </div>
+
+    <article id="chapterContent" class="chapter-content"></article>
+
+    <div class="chapter-nav">
+      <button id="prevChapterBtn" class="btn btn-outline" disabled data-i18n="btn_prev_chapter">&larr; Sura Iliyopita</button>
+      <button id="nextChapterBtn" class="btn btn-primary" disabled data-i18n="btn_next_chapter">Sura Inayofuata &rarr;</button>
+    </div>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/reader.js"></script>
+</body>
+</html>

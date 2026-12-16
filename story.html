@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="sw" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maelezo ya Hadithi — SAM STORY</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">📖</span>
+        <span class="brand-text">SAM STORY</span>
+      </a>
+      <div class="nav-actions">
+        <button id="langToggle" class="btn-icon">EN / SW</button>
+        <div id="userArea"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <a href="index.html" class="back-link" data-i18n="back_home">&larr; Rudi Nyumbani</a>
+    <div id="storyDetailContainer" class="story-detail"></div>
+
+    <section class="chapters-section">
+      <div class="section-header">
+        <h2 data-i18n="chapters_heading">Orodha ya Sura (Chapters)</h2>
+        <span id="chapterCountBadge" class="badge">0 Sura</span>
+      </div>
+      <div id="chaptersList" class="chapters-list"></div>
+    </section>
+
+    <section class="comments-section">
+      <h3 data-i18n="comments_heading">💬 Maoni ya Wasomaji & Majibu ya Admin</h3>
+      <p class="muted small">Wasomaji wanaweza kucomment kuhusu hadithi hii, kupendekeza marekebisho, na Admin anaweza kuwajibu hapa hapa.</p>
+      <form id="commentForm" class="comment-form">
+        <textarea id="commentInput" rows="3" placeholder="Andika maoni yako, mapendekezo, au sehemu unayotaka marekebisho..." required data-i18n-placeholder="comment_placeholder"></textarea>
+        <button type="submit" class="btn btn-primary" data-i18n="btn_post_comment">Tuma Maoni</button>
+      </form>
+      <div id="commentsList" class="comments-list"></div>
+    </section>
+  </main>
+
+  <div id="unlockModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="unlockModal"></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close="unlockModal">&times;</button>
+      <h2 data-i18n="unlock_title">🔒 Fungua Sura Hii</h2>
+      <p id="unlockDescription" class="muted"></p>
+      <div class="unlock-summary">
+        <div><span data-i18n="unlock_cost">Gharama ya Sura:</span> <strong id="unlockCostDisplay">0 Coins</strong></div>
+        <div><span data-i18n="unlock_balance">Salio Lako:</span> <strong id="userBalanceDisplay">0 Coins</strong></div>
+      </div>
+      <div class="modal-actions">
+        <button id="confirmUnlockBtn" class="btn btn-primary btn-block" data-i18n="btn_confirm_unlock">Lipia Coins & Soma Sasa</button>
+        <button id="needMoreCoinsBtn" class="btn btn-outline btn-block hidden" data-i18n="btn_topup_now">🪙 Buy Coins Kwanza</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="authModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="authModal"></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close="authModal">&times;</button>
+      <h2 id="authModalTitle" data-i18n="auth_login_title">Ingia Kwenye Akaunti</h2>
+      <form id="authForm" class="form-stack">
+        <div id="nameFieldGroup" class="hidden">
+          <label data-i18n="label_name">Jina Kamili</label>
+          <input type="text" id="authName" />
+        </div>
+        <div>
+          <label data-i18n="label_email">Barua Pepe (Email)</label>
+          <input type="email" id="authEmail" required />
+        </div>
+        <div>
+          <label data-i18n="label_password">Nenosiri (Password)</label>
+          <input type="password" id="authPassword" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="authSubmitBtn" data-i18n="btn_login">Ingia</button>
+      </form>
+      <div class="auth-switch">
+        <span id="authSwitchText" data-i18n="auth_no_account">Huna akaunti?</span>
+        <button type="button" id="toggleAuthMode" class="link-btn" data-i18n="auth_register_link">Jisajili Bure</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="coinsModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="coinsModal"></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close="coinsModal">&times;</button>
+      <h2 data-i18n="coins_title">🪙 Buy Coins</h2>
+      <div class="coin-packages">
+        <div class="coin-pkg" data-coins="100" data-price-tzs="1000">
+          <div class="pkg-coins">🪙 100 Coins</div>
+          <div class="pkg-price">1,000 TZS</div>
+        </div>
+        <div class="coin-pkg popular selected" data-coins="300" data-price-tzs="2500">
+          <span class="pkg-tag">Maarufu</span>
+          <div class="pkg-coins">🪙 300 Coins</div>
+          <div class="pkg-price">2,500 TZS</div>
+        </div>
+        <div class="coin-pkg" data-coins="700" data-price-tzs="5000">
+          <div class="pkg-coins">🪙 700 Coins</div>
+          <div class="pkg-price">5,000 TZS</div>
+        </div>
+      </div>
+      <form id="coinCheckoutForm" class="form-stack">
+        <div><strong id="selectedPackageSummary">300 Coins — 2,500 TZS</strong></div>
+        <div>
+          <label data-i18n="label_network">Njia ya Malipo</label>
+          <select id="payNetwork">
+            <option value="NMB">NMB</option>
+            <option value="HALOPESA">HaloPesa</option>
+            <option value="AIRTEL">Airtel Money</option>
+            <option value="TIGOPESA">Tigo Pesa</option>
+            <option value="VODACOM">Vodacom</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="label_phone">Namba ya Simu ya Malipo</label>
+          <input type="tel" id="payPhone" required placeholder="07XXXXXXXX" />
+        </div>
+        <div>
+          <label>Namba ya Muamala / SMS Ref (Hiari)</label>
+          <input type="text" id="payTxRef" placeholder="Mfano: MP261216.1120..." />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="btn_buy">🪙 Buy Coins</button>
+      </form>
+    </div>
+  </div>
+
+  
+  <!-- PDF Unlock & Download Modal -->
+  <div id="pdfUnlockModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="pdfUnlockModal"></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close="pdfUnlockModal">&times;</button>
+      <h2 data-i18n="pdf_unlock_title">📄 Fungua & Pakua PDF ya Hadithi</h2>
+      <p id="pdfModalStoryTitle" class="muted"></p>
+      <div class="unlock-summary">
+        <div><span>Bei ya PDF:</span> <strong id="pdfCostDisplay">30 Coins</strong></div>
+        <div><span>Salio Lako:</span> <strong id="pdfUserBalanceDisplay">0 Coins</strong></div>
+      </div>
+      <div class="modal-actions">
+        <button id="confirmUnlockPdfBtn" class="btn btn-primary btn-block">🪙 Lipia Coins & Pakua PDF</button>
+        <button id="needMoreCoinsPdfBtn" class="btn btn-outline btn-block hidden" data-i18n="btn_topup_now">🪙 Buy Coins Kwanza</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- Full Story Bundle Unlock Modal -->
+  <div id="bundleUnlockModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="bundleUnlockModal"></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close="bundleUnlockModal">&times;</button>
+      <h2>📦 Fungua Hadithi Nzima (Kifurushi)</h2>
+      <p id="bundleModalStoryTitle" class="muted"></p>
+      <div class="unlock-summary">
+        <div><span>Bei ya Kifurushi:</span> <strong id="bundleCostDisplay">60 Coins</strong></div>
+        <div><span>Salio Lako:</span> <strong id="bundleUserBalanceDisplay">0 Coins</strong></div>
+      </div>
+      <div class="modal-actions">
+        <button id="confirmUnlockBundleBtn" class="btn btn-primary btn-block">🪙 Lipia Coins & Fungua Sura Zote</button>
+        <button id="needMoreCoinsBundleBtn" class="btn btn-outline btn-block hidden" data-i18n="btn_topup_now">🪙 Buy Coins Kwanza</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/story.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+const TRANSLATIONS = {
+  sw: {
+    nav_home: "Nyumbani",
+    nav_browse: "Hadithi Zote",
+    nav_admin: "Admin Studio",
+    nav_view_site: "Tazama Website",
+    btn_login: "Ingia",
+    btn_register: "Jisajili",
+    btn_logout: "Toka",
+    btn_buy: "🪙 Buy Coins",
+    hero_badge: "🔥 Coins 100 za Mara ya Kwanza Pekee • Hadithi Mpya Kila Siku",
+    hero_title: "Soma Hadithi Zenye Kusisimua, Wakati Wowote, Mahali Popote.",
+    hero_subtitle: "Anza na Coins 100 bure kwa mara ya kwanza unapoanza (zikisha unanunua Coins au kutazama Ads). Malipo kupitia NMB, HaloPesa, Airtel Money, Tigo Pesa, na Vodacom M-Pesa.",
+    hero_btn_explore: "Anza Kusoma Sasa",
+    hero_btn_coins: "🪙 Buy Coins",
+    new_stories_heading: "✨ Hadithi 3 Mpya Zilizopostiwa",
+    all_stories_heading: "📚 Hadithi Zote (Katalogi Kamili)",
+    coming_soon_heading: "⏳ Coming Soon Stories",
+    ads_heading: "🎬 Matangazo ya Sponsor",
+    btn_open_chat_admin: "💬 Chat with Admin",
+    btn_open_payment_details: "💳 Payment Details",
+    btn_open_themes: "🎨 Chagua / Download Theme",
+    search_placeholder: "Tafuta hadithi, mwandishi, au kategoria...",
+    cat_all: "Zote",
+    footer_rights: "Haki zote zimehifadhiwa.",
+    footer_author: "Admin Studio",
+    footer_topup: "🪙 Buy Coins",
+    auth_login_title: "Ingia Kwenye Akaunti",
+    auth_register_title: "Fungua Akaunti Mpya (Coins 100 Mara ya Kwanza)",
+    auth_subtitle: "Pata Coins 100 za kwanza mara moja, nunua Coins, chat na Admin, na ufungue sura za kulipia.",
+    label_name: "Jina Kamili",
+    label_email: "Barua Pepe (Email)",
+    label_password: "Nenosiri (Password)",
+    auth_no_account: "Huna akaunti?",
+    auth_has_account: "Tayari una akaunti?",
+    auth_register_link: "Jisajili Bure",
+    auth_login_link: "Ingia Hapa",
+    coins_title: "🪙 Buy Coins (HaloPesa / Airtel Money — Coming Soon)",
+    coins_desc: "Chagua kifurushi cha Coins kisha weka namba yako ya simu au maelezo ya malipo.",
+    label_phone: "Namba ya Simu ya Malipo",
+    label_network: "Njia ya Malipo",
+    back_home: "← Rudi Nyumbani",
+    chapters_heading: "Orodha ya Sura (Chapters)",
+    comments_heading: "💬 Maoni ya Wasomaji & Majibu ya Admin",
+    comment_placeholder: "Andika maoni yako, mapendekezo, au sehemu unayotaka marekebisho...",
+    btn_post_comment: "Tuma Maoni",
+    unlock_title: "🔒 Fungua Sura Hii",
+    unlock_cost: "Gharama ya Sura:",
+    unlock_balance: "Salio Lako:",
+    btn_confirm_unlock: "Lipia Coins & Soma Sasa",
+    btn_topup_now: "🪙 Buy Coins Kwanza",
+    btn_chapters: "Sura Zote",
+    btn_prev_chapter: "← Sura Iliyopita",
+    btn_next_chapter: "Sura Inayofuata →",
+    status_free: "BURE",
+    status_unlocked: "IMEFUNGULIWA",
+    read_now: "Soma Sura ya 1",
+    admin_new_story: "1. Chapisha Hadithi Mpya Online",
+    admin_story_title: "Kichwa cha Hadithi",
+    admin_category: "Kategoria",
+    admin_author: "Jina la Mwandishi",
+    admin_cover: "Picha ya Jalada (Upload Picha au Weka Link)",
+    admin_synopsis: "Muhtasari wa Hadithi (Synopsis)",
+    admin_btn_create_story: "Chapisha Hadithi Online",
+    admin_add_chapter: "2. Ongeza Sura (Chapter) & Panga Bei",
+    admin_select_story: "Chagua Hadithi",
+    admin_chapter_num: "Namba ya Sura",
+    admin_coin_price: "Bei ya Sura (Coins - 0 = BURE)",
+    admin_chapter_title: "Kichwa cha Sura",
+    admin_chapter_body: "Maudhui Kamili ya Sura",
+    admin_btn_publish: "Chapisha Sura Online",
+    admin_manage_stories: "Hadithi Zilizopo Mtandaoni (Usimamizi)",
+    admin_reset_demo: "Rudisha Data za Demo",
+    btn_submit_story_portal: "✍️ Tuma Hadithi Yako",
+    pdf_unlock_title: "📄 Fungua & Pakua PDF ya Hadithi",
+    pdf_download_btn: "📥 Pakua PDF (Imefunguliwa)",
+    pdf_locked_btn: "🔒 Fungua PDF"
+  },
+  en: {
+    nav_home: "Home",
+    nav_browse: "All Stories",
+    nav_admin: "Admin Studio",
+    nav_view_site: "View Website",
+    btn_login: "Sign In",
+    btn_register: "Sign Up",
+    btn_logout: "Logout",
+    btn_buy: "🪙 Buy Coins",
+    hero_badge: "🔥 100 First-Time Coins Only • Fresh Stories Daily",
+    hero_title: "Read Captivating Stories, Anytime, Anywhere.",
+    hero_subtitle: "New readers receive 100 welcome Coins once. Manual payment details appear after the Admin adds them; automatic mobile-money Coin top-ups are coming soon.",
+    hero_btn_explore: "Start Reading Now",
+    hero_btn_coins: "🪙 Buy Coins",
+    new_stories_heading: "✨ Top 3 Newest Stories",
+    all_stories_heading: "📚 All Stories (Full Catalog)",
+    coming_soon_heading: "⏳ Coming Soon Stories",
+    ads_heading: "🎬 Sponsored Advertisements",
+    btn_open_chat_admin: "💬 Chat with Admin",
+    btn_open_payment_details: "💳 Payment Details",
+    btn_open_themes: "🎨 Themes & Downloads",
+    search_placeholder: "Search story, author, or category...",
+    cat_all: "All",
+    footer_rights: "All rights reserved.",
+    footer_author: "Admin Studio",
+    footer_topup: "🪙 Buy Coins",
+    auth_login_title: "Sign In to Account",
+    auth_register_title: "Create Account (100 First-Time Coins)",
+    auth_subtitle: "Receive 100 first-time coins once, buy Coins, chat with Admin, and unlock chapters.",
+    label_name: "Full Name",
+    label_email: "Email Address",
+    label_password: "Password",
+    auth_no_account: "Don't have an account?",
+    auth_has_account: "Already have an account?",
+    auth_register_link: "Register Free",
+    auth_login_link: "Sign In Here",
+    coins_title: "🪙 Buy Coins (HaloPesa / Airtel Money — Coming Soon)",
+    coins_desc: "Choose a coin package and enter your payment details.",
+    label_phone: "Payment Mobile Number",
+    label_network: "Payment Method",
+    back_home: "← Back to Home",
+    chapters_heading: "Chapters List",
+    comments_heading: "💬 Reader Comments & Admin Replies",
+    comment_placeholder: "Write comments, suggestions, or parts needing edits...",
+    btn_post_comment: "Post Comment",
+    unlock_title: "🔒 Unlock This Chapter",
+    unlock_cost: "Chapter Cost:",
+    unlock_balance: "Your Balance:",
+    btn_confirm_unlock: "Pay Coins & Read Now",
+    btn_topup_now: "🪙 Buy Coins First",
+    btn_chapters: "All Chapters",
+    btn_prev_chapter: "← Previous Chapter",
+    btn_next_chapter: "Next Chapter →",
+    status_free: "FREE",
+    status_unlocked: "UNLOCKED",
+    read_now: "Read Chapter 1",
+    admin_new_story: "1. Publish New Story Online",
+    admin_story_title: "Story Title",
+    admin_category: "Category",
+    admin_author: "Author Name",
+    admin_cover: "Cover Image (Upload File or Paste URL)",
+    admin_synopsis: "Story Synopsis",
+    admin_btn_create_story: "Publish Story Online",
+    admin_add_chapter: "2. Add Chapter & Set Coin Price",
+    admin_select_story: "Select Story",
+    admin_chapter_num: "Chapter Number",
+    admin_coin_price: "Chapter Price (Coins - 0 = FREE)",
+    admin_chapter_title: "Chapter Title",
+    admin_chapter_body: "Full Chapter Content",
+    admin_btn_publish: "Publish Chapter Online",
+    admin_manage_stories: "Published Stories (Management)",
+    admin_reset_demo: "Reset Demo Data",
+    btn_submit_story_portal: "✍️ Submit Your Story",
+    pdf_unlock_title: "📄 Unlock & Download Story PDF",
+    pdf_download_btn: "📥 Download PDF (Unlocked)",
+    pdf_locked_btn: "🔒 Unlock PDF"
+  }
+};
+
+let currentLang = localStorage.getItem("sam_lang") || "sw";
+
+function t(key) {
+  return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || key;
+}
+
+function applyTranslations() {
+  document.documentElement.lang = currentLang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (TRANSLATIONS[currentLang][key]) {
+      el.textContent = TRANSLATIONS[currentLang][key];
+    }
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-placeholder");
+    if (TRANSLATIONS[currentLang][key]) {
+      el.placeholder = TRANSLATIONS[currentLang][key];
+    }
+  });
+}
+
+function toggleLanguage() {
+  currentLang = currentLang === "sw" ? "en" : "sw";
+  localStorage.setItem("sam_lang", currentLang);
+  applyTranslations();
+  window.dispatchEvent(new Event("langChanged"));
+}

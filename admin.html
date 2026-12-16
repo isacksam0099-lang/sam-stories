@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="sw" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Studio — SAM STORY</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">✍️</span>
+        <span class="brand-text">SAM STORY — Admin Studio (Samson Isack)</span>
+      </a>
+      <div class="nav-actions">
+        <span id="storageModeBadge" class="badge">☁️ Cloud Live</span>
+        <button id="adminLogoutBtn" class="btn btn-sm btn-outline hidden">🔒 Toka Admin</button>
+        <a href="index.html" class="btn btn-sm btn-outline" data-i18n="nav_view_site">Tazama Website</a>
+      </div>
+    </div>
+  </header>
+
+    <!-- Admin login gate: standalone Node.js backend -->
+  <section id="adminLoginGate" class="container main-content" style="max-width:480px;">
+    <div class="card">
+      <h2>🔐 Ingia Admin Studio (Samson Isack)</h2>
+      <p class="muted small">Sehemu hii inalindwa na backend ya SAM STORIES. Akaunti ya kwanza ya Admin unatengeneza kupitia amri ya npm run create-admin.</p>
+      <form id="adminLoginForm" class="form-stack">
+        <div>
+          <label>Barua Pepe ya Admin</label>
+          <input type="email" id="adminGateEmail" required placeholder="samson@samstory.com" />
+        </div>
+        <div>
+          <label>Password ya akaunti ya Admin</label>
+          <input type="password" id="adminGatePin" autocomplete="current-password" required placeholder="Password ya Admin" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">🔓 Fungua Admin Studio</button>
+      </form>
+      <p class="small muted" style="margin-top:12px;">Hakuna password ya default. Tengeneza akaunti yako kupitia terminal kabla ya kuingia.</p>
+    </div>
+  </section>
+
+  <main id="adminDashboardContent" class="container main-content hidden">
+    <!-- Admin Quick Buttons Hub (Kila Sehemu Ina Kitufe Chake) -->
+    <section class="card" id="adminQuickHubSection">
+      <div class="section-header" style="margin-bottom:8px;">
+        <h2>🎛️ Viminio vya Haraka vya Admin Studio</h2>
+        <span class="badge">Gusa Kitufe Kwenda Eneo Husika</span>
+      </div>
+      <p class="muted small">Bonyeza kitufe chochote hapa chini ili kwenda moja kwa moja kwenye sehemu unayotaka kusimamia:</p>
+      <div id="adminQuickButtonsBar" class="admin-quick-buttons-grid" style="margin-top:12px;">
+        <button type="button" class="btn btn-sm btn-outline admin-jump-btn" data-target="secServiceControlBox">🎛️ Service Control</button>
+        <button type="button" class="btn btn-sm btn-outline admin-jump-btn" data-target="secRevenueBox">💰 Mapato & Miamala</button>
+        <button type="button" class="btn btn-sm btn-outline admin-jump-btn" data-target="secNewStoryBox">📖 Chapisha Hadithi</button>
+        <button type="button" class="btn btn-sm btn-outline admin-jump-btn" data-target="secNewChapterBox">📑 Ongeza Sura</button>
+        <button type="button" class="btn btn-sm btn-outline admin-jump-btn" data-target="secPaymentDetailsBox">💳 Payment Details</button>
+        <button type="button" class="btn btn-sm btn-outline admin-jump-btn" data-target="secAdminChatInboxBox">💬 Chat with Admin Inbox</button>
+        <button type="button" class="btn btn-sm btn-outline admin-jump-btn" data-target="secReadersChatInboxBox">👥 Readers Chat Inbox</button>
+        <button type="button" class="btn btn-sm btn-outline admin-jump-btn" data-target="secComingSoonBox">⏳ Coming Soon</button>
+        <button type="button" class="btn btn-sm btn-outline admin-jump-btn" data-target="secAdsManagerBox">🎬 Matangazo ya Ads</button>
+        <button type="button" class="btn btn-sm btn-outline admin-jump-btn" data-target="secAuthorsManagerBox">✍️ Waandishi Wengine</button>
+        <button type="button" class="btn btn-sm btn-outline admin-jump-btn" data-target="secPdfBundleBox">📄 Bei ya PDF & Pakia PDF</button>
+        <button type="button" class="btn btn-sm btn-outline admin-jump-btn" data-target="secPdfBundleBox">📦 Hali ya Hadithi & Bundle</button>
+        <button type="button" class="btn btn-sm btn-outline admin-jump-btn" data-target="secAdminSecurityBox">🔐 Usalama wa Admin</button>
+        <button type="button" class="btn btn-sm btn-outline admin-jump-btn" data-target="secManageStoriesBox">📚 Hadithi Zilizopo</button>
+      </div>
+    </section>
+
+    <!-- V6.2 Owner Control Center -->
+    <section class="card v62-admin-panel" id="secServiceControlBox">
+      <div class="v62-panel-head"><div><span class="v62-eyebrow">OWNER CONTROL CENTER</span><h2>🎛️ Service Control & Website Insights</h2><p class="muted small">Wewe ndiye unayeamua huduma zipi ziwe wazi. Mabadiliko yanahifadhiwa kwenye backend.</p></div><button class="btn btn-primary" id="v62RefreshAdmin">Refresh data</button></div>
+      <div class="v62-metrics" id="v62OwnerMetrics"><div class="v62-metric"><small>Wasomaji waliosajiliwa</small><strong>—</strong></div><div class="v62-metric"><small>Followers wa profile yako</small><strong>—</strong></div><div class="v62-metric"><small>Profile views zako</small><strong>—</strong></div><div class="v62-metric"><small>Submissions zinazosubiri</small><strong>—</strong></div></div>
+      <div class="v62-control-head"><div><h3>Huduma za Website</h3><p class="muted small">Zima huduma kwa muda bila kufuta data zake.</p></div><label class="v62-maintenance"><input type="checkbox" id="v62Maintenance"> Maintenance mode</label></div>
+      <div class="v62-service-grid" id="v62ServiceGrid"><p class="muted">Inapakia mipangilio…</p></div>
+      <div class="v62-actions"><button class="btn btn-primary" id="v62SaveServices">Hifadhi mabadiliko</button><span class="muted small" id="v62ServiceStatus" role="status"></span></div>
+      <p class="muted small" role="note">Admin anaweza kuweka huduma hizi Active au Coming Soon. Malipo ya simu na mapato ya sponsor yanahitaji uthibitisho wa provider/mkataba kabla ya kuhesabiwa kama mapato halisi.</p>
+      <div class="v62-submissions"><div class="v62-control-head"><div><h3>Maombi ya waandishi</h3><p class="muted small">Kubali au kataa maombi ya uwasilishaji. Kukubali ombi hakuchapishi kitabu moja kwa moja.</p></div></div><div id="v62SubmissionList" class="v62-submission-list">Hakuna data bado.</div></div>
+      <div class="v62-submissions"><div class="v62-control-head"><div><h3>Udhibiti wa akaunti za wasomaji</h3><p class="muted small">Simamisha au washa akaunti. Akaunti iliyosimamishwa itatolewa kwenye sessions zake.</p></div></div><div id="v63ReaderList" class="v62-submission-list">Inapakia akaunti…</div></div>
+    </section>
+
+    <!-- Revenue & Transactions Tracker -->
+    <section class="card" id="secRevenueBox">
+      <h2>💰 Mapato ya Platform & Miamala</h2>
+      <div class="notice notice-warning" role="alert"><strong>DEMO / LOCAL DATA — SI MAPATO HALISI.</strong> Takwimu za zamani za browser zinaweza kuwa za majaribio. Usizitumie kudai malipo. Coin checkout, manual approvals na withdrawals zimezimwa hadi provider na backend salama viunganishwe.</div>
+      <p class="muted small">Mapato halisi yataonekana tu baada ya uthibitisho wa malipo kutoka kwa provider na kuhifadhiwa server-side.</p>
+      <div class="stats-row mt-lg">
+        <div class="stat-box">
+          <div class="small muted">Jumla ya Mapato</div>
+          <div class="stat-val" id="totalRevenueTzs">0 TZS</div>
+        </div>
+        <div class="stat-box">
+          <div class="small muted">Kutoka Buy Coins</div>
+          <div class="stat-val" id="coinSalesTzs">0 TZS</div>
+        </div>
+        <div class="stat-box">
+          <div class="small muted">Kutoka Ads</div>
+          <div class="stat-val" id="adRevenueTzs">0 TZS</div>
+        </div>
+      </div>
+      <div id="revenueLogsList" class="revenue-box-container mt-lg"></div>
+    </section>
+
+    <div class="admin-grid mt-lg">
+      <section class="card" id="secNewStoryBox">
+        <h2 data-i18n="admin_new_story">1. Chapisha Hadithi Mpya Online</h2>
+        <form id="newStoryForm" class="form-stack">
+          <div>
+            <label data-i18n="admin_story_title">Kichwa cha Hadithi</label>
+            <input type="text" id="storyTitle" required placeholder="Mfano: Kivuli cha Usiku" />
+          </div>
+          <div class="form-row">
+            <div>
+              <label data-i18n="admin_category">Kategoria</label>
+              <select id="storyCategory">
+                <option value="Action">Action</option>
+                <option value="Romance">Romance</option>
+                <option value="Mystery">Mystery</option>
+                <option value="Drama">Drama</option>
+                <option value="Sci-Fi">Sci-Fi</option>
+              </select>
+            </div>
+            <div>
+              <label data-i18n="admin_author">Jina la Mwandishi</label>
+              <input type="text" id="storyAuthor" value="Samson Isack" required />
+            </div>
+          </div>
+          <div>
+            <label data-i18n="admin_cover">Picha ya Jalada (Upload Picha au Weka Link)</label>
+            <input type="file" id="storyCoverFile" accept="image/*" style="margin-bottom:8px;" />
+            <input type="url" id="storyCover" placeholder="Au weka Link ya picha (https://...)" />
+          </div>
+          <div class="form-row">
+            <div>
+              <label>📄 Bei ya Kufungua PDF (Coins)</label>
+              <input type="number" id="storyPdfCoins" min="1" value="30" required />
+            </div>
+            <div>
+              <label>📎 Pakia Faili la PDF (Hiari)</label>
+              <input type="file" id="storyPdfFile" accept=".pdf,application/pdf" />
+            </div>
+          </div>
+          <div>
+            <label data-i18n="admin_synopsis">Muhtasari wa Hadithi (Synopsis)</label>
+            <textarea id="storySynopsis" rows="3" required placeholder="Elezea kwa ufupi hadithi hii inahusu nini..."></textarea>
+          </div>
+          <div>
+            <label>📑 Maudhui ya Sura ya 1 (Hiari — Weka ili hadithi isomeke mara moja ikichapishwa)</label>
+            <textarea id="storyFirstChapterBody" rows="4" placeholder="Andika Sura ya 1 hapa (au acha wazi kisha uongeze kwenye sehemu ya Ongeza Sura)..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" data-i18n="admin_btn_create_story">Chapisha Hadithi Online</button>
+        </form>
+      </section>
+
+      <section class="card" id="secNewChapterBox">
+        <h2 data-i18n="admin_add_chapter">2. Ongeza Sura (Chapter) & Panga Bei</h2>
+        <form id="newChapterForm" class="form-stack">
+          <div>
+            <label data-i18n="admin_select_story">Chagua Hadithi</label>
+            <select id="selectStoryForChapter" required></select>
+          </div>
+          <div class="form-row">
+            <div>
+              <label data-i18n="admin_chapter_num">Namba ya Sura</label>
+              <input type="number" id="chapterNumber" min="1" value="1" required />
+            </div>
+            <div>
+              <label data-i18n="admin_coin_price">Bei ya Sura (Coins - 0 = BURE)</label>
+              <input type="number" id="chapterPrice" min="0" step="5" value="0" required />
+            </div>
+          </div>
+          <div>
+            <label data-i18n="admin_chapter_title">Kichwa cha Sura</label>
+            <input type="text" id="chapterTitleInput" required placeholder="Mfano: Sura ya 1: Mwanzo wa Safari" />
+          </div>
+          <div>
+            <label data-i18n="admin_chapter_body">Maudhui Kamili ya Sura</label>
+            <textarea id="chapterBodyInput" rows="10" required placeholder="Andika au bandika (paste) sura yako hapa..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" data-i18n="admin_btn_publish">Chapisha Sura Online</button>
+        </form>
+      </section>
+    </div>
+
+    <!-- Payment Details Editor inside Website (NMB, HaloPesa, Airtel Money, Tigo Pesa, Vodacom) -->
+    <section class="card mt-lg" id="secPaymentDetailsBox">
+      <h2>💳 Hariri Payment Details (Namba & Majina Yako)</h2>
+      <p class="muted small">Weka namba na majina yako halisi hapa hapa ndani ya website; yataonekana wasomaji wakibonyeza kitufe cha Payment Details.</p>
+      <form id="paymentDetailsForm" class="form-stack">
+        <div class="form-row">
+          <div>
+            <label>NMB</label>
+            <input type="text" id="payDetailNmb" required />
+          </div>
+          <div>
+            <label>HaloPesa</label>
+            <input type="text" id="payDetailHalopesa" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label>Airtel Money</label>
+            <input type="text" id="payDetailAirtel" required />
+          </div>
+          <div>
+            <label>Tigo Pesa</label>
+            <input type="text" id="payDetailTigopesa" required />
+          </div>
+        </div>
+        <div>
+          <label>Vodacom</label>
+          <input type="text" id="payDetailVodacom" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:max-content;">Hifadhi Payment Details</button>
+      </form>
+    </section>
+
+    <!-- Two Separate Inboxes with Indicators -->
+    <div class="admin-grid mt-lg">
+      <section class="card" id="secAdminChatInboxBox">
+        <div class="section-header">
+          <h2>💬 Chat with Admin Inbox</h2>
+          <span id="adminChatUnreadBadge" class="unread-pill">Hakuna Mpya</span>
+        </div>
+        <p class="muted small">Ujumbe uliotumwa moja kwa moja kupitia kitufe cha Chat with Admin.</p>
+        <div id="adminDirectInbox" class="revenue-box-container" style="margin-top:12px;"></div>
+      </section>
+
+      <section class="card" id="secReadersChatInboxBox">
+        <div class="section-header">
+          <h2>👥 Readers Chat Inbox</h2>
+          <span id="roomChatUnreadBadge" class="unread-pill">Hakuna Mpya</span>
+        </div>
+        <p class="muted small">Mazungumzo ya wasomaji wenyewe (sehemu tofauti na Chat with Admin).</p>
+        <div id="readersRoomInbox" class="revenue-box-container" style="margin-top:12px;"></div>
+      </section>
+    </div>
+
+    <!-- Coming Soon & Rewarded Ads Manager -->
+    <div class="admin-grid mt-lg">
+      <section class="card" id="secComingSoonBox">
+        <h2>⏳ Ongeza Coming Soon Story</h2>
+        <form id="newComingSoonForm" class="form-stack">
+          <div>
+            <label>Kichwa cha Hadithi Inayokuja</label>
+            <input type="text" id="csTitle" required placeholder="Mfano: Siri ya Mlima Meru" />
+          </div>
+          <div class="form-row">
+            <div>
+              <label>Kategoria</label>
+              <select id="csCategory">
+                <option value="Action">Action</option>
+                <option value="Romance">Romance</option>
+                <option value="Mystery">Mystery</option>
+                <option value="Drama">Drama</option>
+                <option value="Sci-Fi">Sci-Fi</option>
+              </select>
+            </div>
+            <div>
+              <label>Muda wa Kutoka (ETA)</label>
+              <input type="text" id="csEta" placeholder="Mfano: Inakuja Ijumaa" />
+            </div>
+          </div>
+          <div>
+            <label>Maelezo Mafupi</label>
+            <input type="text" id="csNote" placeholder="Ujumbe mfupi kwa wasomaji..." />
+          </div>
+          <button type="submit" class="btn btn-primary">Hifadhi Coming Soon</button>
+        </form>
+        <div id="adminComingSoonList" class="revenue-box-container" style="margin-top:16px;"></div>
+      </section>
+
+      <section class="card" id="secAdsManagerBox">
+        <h2>🎬 Ongeza Tangazo la Sponsor</h2><p class="muted small">Haya ni matangazo ya sponsor unayoweka mwenyewe. Hayatoi Coins wala kuthibitisha mapato ya ad network.</p>
+        <form id="newAdForm" class="form-stack">
+          <div>
+            <label>Kichwa cha Tangazo</label>
+            <input type="text" id="adTitle" required placeholder="Mfano: Kampeni ya Wadhamini" />
+          </div>
+          <div>
+            <label>Jina la Sponsor</label>
+            <input type="text" id="adSponsor" placeholder="Jina la mdhamini" />
+          </div>
+          <div>
+            <label>Link ya tangazo (https)</label>
+            <input type="url" id="adUrl" required placeholder="https://example.com" />
+          </div>
+          <div>
+            <label>Maelezo ya Tangazo</label>
+            <textarea id="adSummary" rows="2" required placeholder="Maelezo mafupi ya tangazo..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Chapisha Tangazo</button>
+        </form>
+      </section>
+    </div>
+
+
+    <!-- Other Authors Management (Control Coins, Earnings & Submission Fee) + Paid Submissions -->
+    <section class="card mt-lg" id="secAuthorsManagerBox">
+      <h2>✍️ Usimamizi wa Waandishi Wengine (Coins, Ada & Hadithi Zilizotumwa)</h2>
+      <p class="muted small">Panga kiasi cha Coins au Pesa (TZS) ambacho mwandishi mwingine lazima alipie kabla ya kutuma hadithi, pamoja na kusimamia salio/mapato ya kila mwandishi.</p>
+
+      <form id="globalAuthorFeeForm" class="form-stack" style="padding-bottom:16px; border-bottom:1px solid var(--border);">
+        <div class="form-row">
+          <div>
+            <label>Ada ya Jumla ya Kutuma Hadithi (Coins)</label>
+            <input type="number" id="globalSubCoins" min="1" value="50" required />
+          </div>
+          <div>
+            <label>Ada ya Jumla ya Kutuma Hadithi (TZS)</label>
+            <input type="number" id="globalSubTzs" min="100" step="100" value="1000" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm" style="width:max-content;">Hifadhi Ada ya Jumla ya Waandishi</button>
+      </form>
+
+      <form id="upsertAuthorForm" class="form-stack" style="margin-top:16px;">
+        <h3 style="font-size:1rem;">Ongeza au Hariri Mwandishi Maalum (Coins & Mapato)</h3>
+        <div class="form-row">
+          <div>
+            <label>Jina la Mwandishi</label>
+            <input type="text" id="authProfName" required placeholder="Mfano: Asha Musa" />
+          </div>
+          <div>
+            <label>Barua Pepe ya Mwandishi</label>
+            <input type="email" id="authProfEmail" required placeholder="asha@mfano.com" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label>Ada Yake ya Kutuma Hadithi (Coins)</label>
+            <input type="number" id="authProfSubCoins" min="1" value="50" required />
+          </div>
+          <div>
+            <label>Ada Yake ya Kutuma Hadithi (TZS)</label>
+            <input type="number" id="authProfSubTzs" min="100" step="100" value="1000" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label>Salio Lake la Coins (Author Coins)</label>
+            <input type="number" id="authProfBalCoins" min="0" value="0" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-outline btn-sm" style="width:max-content;">Hifadhi Taarifa za Mwandishi</button>
+      </form>
+
+      <div id="managedAuthorsList" class="revenue-box-container mt-lg"></div>
+
+      <h3 style="font-size:1rem; margin-top:20px;">📥 Hadithi Zilizotumwa na Waandishi (Zilizolipiwa)</h3>
+      <div id="authorSubmissionsList" class="revenue-box-container" style="margin-top:10px;"></div>
+    </section>
+
+    <!-- PDF Coins Pricing & File Manager per Story -->
+    <section class="card mt-lg" id="secPdfBundleBox">
+      <h2>📄 Panga Bei ya PDF (Coins) & Pakia PDF kwa Kila Hadithi</h2>
+      <p class="muted small">Weka idadi ya Coins inayohitajika kufungua na kupakua PDF ya hadithi husika.</p>
+      <form id="storyPdfManageForm" class="form-stack">
+        <div class="form-row">
+          <div>
+            <label>Chagua Hadithi</label>
+            <select id="selectStoryForPdf" required></select>
+          </div>
+          <div>
+            <label>Bei ya PDF (Coins)</label>
+            <input type="number" id="editStoryPdfCoins" min="1" value="30" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label>Hali ya Hadithi</label>
+            <select id="editStoryStatus">
+              <option value="Ongoing">Inaendelea (Ongoing)</option>
+              <option value="Completed">Imekamilika (Completed)</option>
+            </select>
+          </div>
+          <div>
+            <label>Bei ya Kifurushi cha Hadithi Nzima (Coins)</label>
+            <input type="number" id="editStoryBundleCoins" min="1" value="60" required />
+          </div>
+        </div>
+        <div>
+          <label>Pakia / Badilisha Faili la PDF (Hiari)</label>
+          <input type="file" id="editStoryPdfFile" accept=".pdf,application/pdf" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm" style="width:max-content;">Hifadhi Mipangilio ya PDF</button>
+      </form>
+    </section>
+
+    <section class="card mt-lg" id="secAdminSecurityBox">
+      <h2>🔐 Usalama wa Admin Studio</h2>
+      <p class="muted small">Admin login inathibitishwa na Node.js backend; password huhifadhiwa kama salted scrypt hash na session cookie ni HttpOnly. Stories, reader accounts, Coins, submissions, themes, alerts na sponsor placements huhifadhiwa kwenye backend JSON file ya server.</p>
+    </section>
+
+    <section class="card mt-lg" id="secManageStoriesBox">
+      <div class="section-header">
+        <h2 data-i18n="admin_manage_stories">Hadithi Zilizopo Mtandaoni (Usimamizi)</h2>
+        <button id="resetDemoBtn" class="btn btn-sm btn-outline" data-i18n="admin_reset_demo">Rudisha Data za Demo</button>
+      </div>
+      <div id="adminStoriesList" class="admin-stories-list revenue-box-container"></div>
+    </section>
+
+    <section class="card mt-lg" id="secCommerceControls">
+      <h2>🧩 V6.4 Commerce & Content Controls</h2><button type="button" class="btn btn-outline" id="adminImportLocal">Hamisha hadithi za awali za browser kwenda server</button> <span class="small muted">Tumia mara moja kabla ya kufuta browser data.</span>
+      <p class="muted small">Vitendo hivi vinahifadhiwa kwenye backend. Sponsor ads ni matangazo unayoweka mwenyewe; si mtandao wa matangazo wa Google.</p>
+      <div class="form-row">
+        <form id="adminBookForm" class="form-stack"><h3>Ongeza kitabu Bookstore</h3><label>Jina<input id="adminBookTitle" required></label><label>Maelezo<textarea id="adminBookSummary"></textarea></label><label>Bei (Coins)<input id="adminBookPrice" type="number" min="0" value="0"></label><label>Link ya kitabu (hiari, https)<input id="adminBookUrl" type="url"></label><button class="btn btn-primary">Chapisha Book</button></form>
+        <form id="adminAdForm" class="form-stack"><h3>Ongeza tangazo la sponsor</h3><label>Jina la tangazo<input id="adminAdTitle" required></label><label>Sponsor<input id="adminAdSponsor"></label><label>Maelezo<textarea id="adminAdSummary"></textarea></label><label>Link ya sponsor (https)<input id="adminAdUrl" type="url" required></label><button class="btn btn-primary">Washa tangazo</button></form>
+      </div>
+      <form id="adminAlertForm" class="form-stack mt-lg"><h3>Tuma Alert kwa wasomaji</h3><label>Kichwa<input id="adminAlertTitle" required></label><label>Ujumbe<textarea id="adminAlertMessage" required></textarea></label><label>Mpokeaji<select id="adminAlertTarget"><option value="all">Wasomaji wote</option></select></label><button class="btn btn-primary">Tuma Alert</button></form>
+      <form id="adminCommerceForm" class="form-stack mt-lg"><h3>Bei za huduma</h3><label>Ada ya kutuma hadithi (Coins)<input id="adminSubmissionFee" type="number" min="0" value="30"></label><div id="adminThemePrices" class="form-row"></div><button class="btn btn-primary">Hifadhi bei</button></form>
+      <div class="mt-lg"><h3>Malipo ya simu</h3><p id="adminPaymentStatus" class="muted">Inakagua hali ya providers…</p><p class="small muted">HaloPesa na Airtel Money hazitaanza kuchukua malipo mpaka credentials za merchant, API docs na webhook signature ziwekwe. Hakuna test payment itakayoongeza Coins.</p></div>
+      <div id="adminInventory" class="mt-lg"></div><p id="adminExtrasStatus" class="muted" role="status"></p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/v6.2-admin.js"></script>
+  <script src="js/admin-extras.js"></script>
+</body>
+</html>

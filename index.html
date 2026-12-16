@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="sw" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAM STORY — Jukwaa la Hadithi na Riwaya</title>
+  <link rel="stylesheet" href="css/style.css" />
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b1020"></head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">📖</span>
+        <span class="brand-text">SAM STORY</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" id="navHome" class="active" data-i18n="nav_home">Nyumbani</a>
+        <a href="#fullCatalogSection" id="navBrowse" data-i18n="nav_browse">Hadithi Zote</a>
+      </nav>
+
+      <div class="nav-actions"><details class="v5-home-menu"><summary class="btn btn-sm btn-outline">Explore ▾</summary><div class="v5-home-menu-items"><a href="bookstore.html">📚 Bookstore</a><a href="themes.html">🎨 Themes</a><a href="favorites.html">♥ Favorites</a><a href="community.html">👥 Community</a><a href="author-studio.html">✍️ Author Studio</a><a href="notifications.html">🔔 Alerts</a><a href="profile.html">👤 Profile</a><a href="sam-profile.html">Sam</a></div></details>
+        <button id="langToggle" class="btn-icon" title="Badili Lugha / Switch Language">EN / SW</button>
+        <div id="userArea">
+          <button id="openAuthBtn" class="btn btn-primary btn-sm" data-i18n="btn_login">Ingia</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-content">
+      <span class="badge" data-i18n="hero_badge">🔥 Coins 100 za Mara ya Kwanza Pekee • Hadithi Mpya Kila Siku</span>
+      <h1 data-i18n="hero_title">Soma Hadithi Zenye Kusisimua, Wakati Wowote, Mahali Popote.</h1>
+      <p data-i18n="hero_subtitle">
+        Anza na Coins 100 bure kwa akaunti mpya. Maelezo ya malipo yataonekana Admin akiyaweka; ununuzi wa Coins kwa simu bado unakuja.
+      </p>
+      <div class="hero-cta">
+        <a href="#homeNewStoriesSection" class="btn btn-primary" data-i18n="hero_btn_explore">Anza Kusoma Sasa</a>
+        <button id="heroCoinsBtn" class="btn btn-outline" data-i18n="hero_btn_coins">🪙 Buy Coins</button>
+        <button id="openThemesBtn" class="btn btn-outline" data-i18n="btn_open_themes">🎨 Themes & Downloads</button>
+        <button id="openChatAdminBtn" class="btn btn-outline" data-i18n="btn_open_chat_admin">💬 Chat with Admin</button>
+        <button id="openPaymentDetailsBtn" class="btn btn-outline" data-i18n="btn_open_payment_details">💳 Payment Details</button>
+        <button id="openSubmitStoryBtn" class="btn btn-outline" data-i18n="btn_submit_story_portal">✍️ Tuma Hadithi Yako</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-content">
+    <!-- Continue Reading Banner (if user has reading progress) -->
+    <section id="continueReadingBanner" class="card hidden" style="margin-bottom:20px; border-left:4px solid var(--primary);">
+      <div class="section-header" style="margin-bottom:0;">
+        <div>
+          <span class="badge">⏩ Endelea Ulipoishia</span>
+          <h3 id="continueStoryTitle" style="margin-top:6px;"></h3>
+          <p id="continueChapterTitle" class="muted small"></p>
+        </div>
+        <a id="continueReadingLink" href="#" class="btn btn-primary btn-sm">Endelea Kusoma &rarr;</a>
+      </div>
+    </section>
+
+    <!-- Top 3 Newest Stories on Home -->
+    <section id="homeNewStoriesSection" class="home-section">
+      <div class="section-header">
+        <h2 data-i18n="new_stories_heading">✨ Hadithi 3 Mpya Zilizopostiwa</h2>
+        <button id="viewAllStoriesBtn" class="btn btn-sm btn-outline">Fungua Hadithi Zote &rarr;</button>
+      </div>
+      <div id="newStoriesGrid" class="stories-grid"></div>
+    </section>
+
+    <!-- Full Stories Catalog -->
+    <section id="fullCatalogSection" class="home-section hidden">
+      <div class="section-header">
+        <h2 data-i18n="all_stories_heading">📚 Hadithi Zote (Katalogi Kamili)</h2>
+        <button id="backToTop3Btn" class="btn btn-sm btn-outline">&larr; Rudi Muonekano wa Home</button>
+      </div>
+      <div class="filter-bar">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Tafuta hadithi, mwandishi, au kategoria..." data-i18n-placeholder="search_placeholder" />
+        </div>
+        <div class="category-pills" id="categoryPills">
+          <button class="pill active" data-category="all" data-i18n="cat_all">Zote</button>
+          <button class="pill" data-category="Action">Action</button>
+          <button class="pill" data-category="Romance">Romance</button>
+          <button class="pill" data-category="Mystery">Mystery</button>
+          <button class="pill" data-category="Drama">Drama</button>
+          <button class="pill" data-category="Sci-Fi">Sci-Fi</button>
+          <button class="pill" data-category="favorites">⭐ Vipendwa</button>
+        </div>
+      </div>
+      <div id="storiesGrid" class="stories-grid"></div>
+    </section>
+
+    <!-- Coming Soon Stories -->
+    <section class="home-section mt-lg">
+      <div class="section-header">
+        <h2 data-i18n="coming_soon_heading">⏳ Coming Soon Stories</h2>
+      </div>
+      <div id="comingSoonGrid" class="coming-grid"></div>
+    </section>
+
+    <!-- Rewarded Ads: Gives Coins to Reader + Revenue to Samson Isack -->
+    <section class="home-section mt-lg">
+      <div class="section-header">
+        <h2 data-i18n="ads_heading">🎬 Matangazo ya Ads (Pata Coins)</h2>
+      </div>
+      <div id="adsGrid" class="ads-grid"></div>
+    </section>
+
+    <!-- Readers Chat Inbox (wasomaji wenyewe wakichati) -->
+    <section class="card mt-lg">
+      <h2>👥 Readers Chat Inbox (Sebule ya Wasomaji)</h2>
+      <p class="muted small">Sehemu ya wasomaji wenyewe kuzungumza kuhusu hadithi (tofauti na Chat with Admin).</p>
+      <form id="readersRoomForm" class="form-stack">
+        <div class="form-row">
+          <div>
+            <label>Jina la Msomaji</label>
+            <input type="text" id="roomSenderName" placeholder="Mfano: Neema" />
+          </div>
+          <div>
+            <label>Ujumbe kwa Wasomaji</label>
+            <input type="text" id="roomMessageInput" required placeholder="Andika ujumbe wako..." />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm" style="width:max-content;">Tuma Kwenye Readers Chat</button>
+      </form>
+      <div id="readersRoomFeed" class="mt-lg"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>SAM STORY</strong> &copy; <span id="year"></span> — Mwandishi: <strong>Samson Isack</strong>. <span data-i18n="footer_rights">Haki zote zimehifadhiwa.</span>
+      </div>
+      <div class="footer-links">
+        <a href="#" id="footerTopup" data-i18n="footer_topup">🪙 Buy Coins</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat with Admin Modal (opened when clicking Chat with Admin button) -->
+  <div id="chatAdminModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="chatAdminModal"></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close="chatAdminModal">&times;</button>
+      <h2>💬 Chat with Admin (Samson Isack)</h2>
+      <p class="muted small">Ujumbe wako unaenda moja kwa moja kwenye Inbox ya Admin na kuwasha kiashiria cha ujumbe mpya.</p>
+      <form id="chatAdminForm" class="form-stack">
+        <div>
+          <label data-i18n="label_name">Jina Lako</label>
+          <input type="text" id="chatSenderName" placeholder="Jina lako" />
+        </div>
+        <div>
+          <label>Ujumbe Wako kwa Admin</label>
+          <textarea id="chatMessageInput" rows="3" required placeholder="Andika ujumbe wako..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Tuma Ujumbe kwa Admin</button>
+      </form>
+      <div id="adminChatFeed" class="mt-lg"></div>
+    </div>
+  </div>
+
+  <!-- Payment Details Modal (opened when clicking Payment Details button) -->
+  <div id="paymentDetailsModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="paymentDetailsModal"></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close="paymentDetailsModal">&times;</button>
+      <h2>💳 Payment Details</h2>
+      <p class="muted small">NMB, HaloPesa, Airtel Money, Tigo Pesa, na Vodacom:</p>
+      <div id="paymentDetailsModalBody" class="payment-details-box" style="margin-top:12px;"></div>
+      <div style="margin-top:16px;">
+        <button type="button" class="btn btn-primary btn-block" onclick="closeModal('paymentDetailsModal'); openModal('coinsModal');">🪙 Buy Coins Sasa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Themes & Downloadable Themes Modal -->
+  <div id="themesModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="themesModal"></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close="themesModal">&times;</button>
+      <h2>🎨 Chagua / Download Theme</h2>
+      <p class="muted small">Theme 3 za mwanzo ni BURE (Nyeupe, Nyeusi, Blue). Zingine kama Maua na Zoo unaweza kudownload.</p>
+      <div id="themesListContainer" class="form-stack"></div>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="authModal"></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close="authModal">&times;</button>
+      <h2 id="authModalTitle" data-i18n="auth_login_title">Ingia Kwenye Akaunti</h2>
+      <p class="muted" data-i18n="auth_subtitle">Pata Coins 100 za kwanza mara moja, nunua Coins, chat na Admin, na ufungue sura za kulipia.</p>
+
+      <form id="authForm" class="form-stack">
+        <div id="nameFieldGroup" class="hidden">
+          <label data-i18n="label_name">Jina Kamili</label>
+          <input type="text" id="authName" placeholder="Mfano: Baraka" />
+        </div>
+        <div>
+          <label data-i18n="label_email">Barua Pepe (Email)</label>
+          <input type="email" id="authEmail" required placeholder="jina@mfano.com" />
+        </div>
+        <div>
+          <label data-i18n="label_password">Nenosiri (Password)</label>
+          <input type="password" id="authPassword" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="authSubmitBtn" data-i18n="btn_login">Ingia</button>
+      </form>
+
+      <div class="auth-switch">
+        <span id="authSwitchText" data-i18n="auth_no_account">Huna akaunti?</span>
+        <button type="button" id="toggleAuthMode" class="link-btn" data-i18n="auth_register_link">Jisajili Bure</button>
+      </div>
+      <div style="text-align:center; margin-top:8px;">
+        <button type="button" id="openForgotPassBtn" class="link-btn small">Umesahau Nenosiri? Weka Jipya</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Coins Modal (only NMB, HaloPesa, Airtel Money, Tigo Pesa, Vodacom) -->
+  <div id="coinsModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="coinsModal"></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close="coinsModal">&times;</button>
+      <h2 data-i18n="coins_title">🪙 Buy Coins</h2><p class="notice notice-warning">HaloPesa na Airtel Money bado zinasubiri kuunganishwa. Kwa sasa hakuna malipo yanayopokelewa.</p>
+      <p class="muted small" data-i18n="coins_desc">Chagua kifurushi cha Coins kisha weka namba yako ya simu.</p>
+
+      <div class="coin-packages">
+        <div class="coin-pkg" data-coins="100" data-price-tzs="1000">
+          <div class="pkg-coins">🪙 100 Coins</div>
+          <div class="pkg-price">1,000 TZS</div>
+        </div>
+        <div class="coin-pkg popular selected" data-coins="300" data-price-tzs="2500">
+          <span class="pkg-tag">Maarufu</span>
+          <div class="pkg-coins">🪙 300 Coins</div>
+          <div class="pkg-price">2,500 TZS</div>
+        </div>
+        <div class="coin-pkg" data-coins="700" data-price-tzs="5000">
+          <div class="pkg-coins">🪙 700 Coins</div>
+          <div class="pkg-price">5,000 TZS</div>
+        </div>
+      </div>
+
+      <form id="coinCheckoutForm" class="form-stack">
+        <div><strong id="selectedPackageSummary">300 Coins — 2,500 TZS</strong></div>
+        <div>
+          <label data-i18n="label_network">Njia ya Malipo</label>
+          <select id="payNetwork" disabled>
+            <option value="HALOPESA">HaloPesa — Coming Soon</option>
+            <option value="AIRTEL">Airtel Money — Coming Soon</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="label_phone">Namba ya Simu ya Malipo</label>
+          <input type="tel" id="payPhone" placeholder="07XXXXXXXX" disabled />
+        </div>
+        <div>
+          <label>Namba ya Muamala / SMS Ref (Hiari kwa Uthibitisho wa Haraka)</label>
+          <input type="text" id="payTxRef" placeholder="Mfano: MP261216.1120..." />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" disabled>HaloPesa / Airtel Money — Coming Soon</button>
+      </form>
+    </div>
+  </div>
+
+  
+  <!-- Author Paid Story Submission Modal (Must Pay First Before Submitting) -->
+  <div id="submitStoryModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="submitStoryModal"></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close="submitStoryModal">&times;</button>
+      <h2>✍️ Tuma Hadithi Yako (Malipo Kwanza)</h2>
+      <p class="muted small">Ili kutuma hadithi yako kwenye SAM STORY, lazima ulipie ada ya utumaji kwanza (kwa Coins au Pesa).</p>
+      <div id="authorFeeBanner" class="unlock-summary" style="margin:12px 0;">
+        <div><span>Ada (Coins):</span> <strong id="authorFeeCoinsDisplay">50 Coins</strong></div>
+        <div><span>Ada (Pesa):</span> <strong id="authorFeeTzsDisplay">1,000 TZS</strong></div>
+      </div>
+      <form id="authorStorySubmitForm" class="form-stack">
+        <div class="form-row">
+          <div>
+            <label>Jina la Mwandishi</label>
+            <input type="text" id="subAuthorName" required placeholder="Jina lako kamili" />
+          </div>
+          <div>
+            <label>Barua Pepe (Email)</label>
+            <input type="email" id="subAuthorEmail" required placeholder="mwandishi@mfano.com" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label>Kichwa cha Hadithi</label>
+            <input type="text" id="subStoryTitle" required placeholder="Kichwa cha hadithi yako" />
+          </div>
+          <div>
+            <label>Kategoria</label>
+            <select id="subStoryCategory">
+              <option value="Action">Action</option>
+              <option value="Romance">Romance</option>
+              <option value="Mystery">Mystery</option>
+              <option value="Drama">Drama</option>
+              <option value="Sci-Fi">Sci-Fi</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label>Muhtasari wa Hadithi (Synopsis)</label>
+          <textarea id="subStorySynopsis" rows="2" required placeholder="Elezea kwa ufupi hadithi yako..."></textarea>
+        </div>
+        <div>
+          <label>Maudhui ya Sura ya Kwanza</label>
+          <textarea id="subStoryChapter" rows="4" required placeholder="Andika sura ya kwanza ya hadithi yako..."></textarea>
+        </div>
+        <div>
+          <label>Njia ya Kulipia Ada ya Kutuma Hadithi (Lazima)</label>
+          <select id="subPayMethod"><option value="COINS">Lipia kwa Coins (Kutoka Salio Lako)</option></select>
+        </div>
+        <div id="subPhoneGroup" class="hidden">
+          <label>Namba ya Simu / Akaunti ya Malipo</label>
+          <input type="tel" id="subPayPhone" placeholder="07XXXXXXXX" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">💳 Lipia Ada & Tuma Hadithi Sasa</button>
+      </form>
+
+      <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border);">
+        <h3 style="font-size:0.98rem;">💸 Malipo ya Waandishi</h3>
+        <p class="muted small">Author payouts zitafunguliwa baada ya HaloPesa/Airtel Money checkout na mfumo wa mapato kuthibitishwa. Hakuna ombi la kutoa fedha linalopokelewa kwa sasa.</p>
+        <form id="authorWithdrawForm" class="form-stack hidden" style="margin-top:8px;">
+          <div class="form-row">
+            <div>
+              <label>Barua Pepe ya Mwandishi</label>
+              <input type="email" id="wdAuthorEmail" required placeholder="mwandishi@mfano.com" />
+            </div>
+            <div>
+              <label>Kiasi cha Kutoa (TZS)</label>
+              <input type="number" id="wdAmountTzs" min="100" step="100" required placeholder="500" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label>Njia ya Malipo</label>
+              <select id="wdMethod">
+                <option value="NMB">NMB</option>
+                <option value="HALOPESA">HaloPesa</option>
+                <option value="AIRTEL">Airtel Money</option>
+                <option value="TIGOPESA">Tigo Pesa</option>
+                <option value="VODACOM">Vodacom</option>
+              </select>
+            </div>
+            <div>
+              <label>Namba ya Simu / Akaunti</label>
+              <input type="text" id="wdAccountNumber" required placeholder="07XXXXXXXX / Akaunti" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-outline btn-sm btn-block">📤 Tuma Ombi la Kutoa Mapato</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- Forgot Password Modal -->
+  <div id="forgotPassModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="forgotPassModal"></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close="forgotPassModal">&times;</button>
+      <h2>🔑 Password Recovery</h2>
+      <p class="muted small">Urejeshaji wa password kwa email bado haujaunganishwa. Tafadhali wasiliana na Admin kwa msaada; usiweke password mpya hapa kwa sasa.</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){navigator.serviceWorker.register("/sw.js").catch(()=>{});}</script></body>
+</html>
